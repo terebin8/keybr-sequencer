@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequence trainer</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="sequences.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Sequence trainer</h1>
+    <p>Practice on Keybr to collect timings, then choose sequences to train.</p>
+    <div class="controls">
+      <label for="threshold">Below WPM</label>
+      <input id="threshold" type="number" min="1" value="40">
+      <button id="select-slow" type="button">Select slow</button>
+      <button id="clear" type="button">Clear selection</button>
+    </div>
+    <p class="hint">Selecting slow replaces the selection. You can then check or uncheck individual sequences.</p>
+    <div id="sequences" class="sequences" aria-label="Sequences"></div>
+    <form id="add-form" class="controls">
+      <label for="add-sequence">Add sequence</label>
+      <input id="add-sequence" type="text" minlength="2" maxlength="3" pattern="[A-Za-z]{2,3}" placeholder="ion" required>
+      <button type="submit">Add</button>
+    </form>
+    <label for="words">Word bank <span class="hint">(edit or paste your own words)</span></label>
+    <textarea id="words" rows="5"></textarea>
+    <button id="generate" type="button">Generate practice text</button>
+    <label for="output">Practice text</label>
+    <textarea id="output" rows="4" readonly></textarea>
+    <button id="copy" type="button">Copy text</button>
+    <p id="status" role="status"></p>
+    <p class="hint">Paste the text into Keybr’s Settings → Lesson → Custom text. Timings are local to this browser.</p>
+  </main>
+</body>
+</html>

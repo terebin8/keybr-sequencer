@@ -1,5 +1,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const vm = require("node:vm");
 const { createTracker, addSamples, wpm, generateWords } = require("./sequences.js");
 
 test("tracks overlapping pairs and triples with elapsed time", () => {
@@ -43,4 +46,35 @@ test("generates only matching words and reports uncovered selections", () => {
   assert.deepEqual(generateWords(["as", "ION", "ito", "zz"], "Passion visitor basic passion"),
     { words: ["passion", "visitor", "basic"], missing: ["zz"] });
   assert.deepEqual(generateWords([], "basic"), { words: [], missing: [] });
+});
+
+test("tracker accepts only Keybr's practice input and resets after focus loss", () => {
+  const handlers = {};
+  const messages = [];
+  class TextArea {
+    constructor(practice) {
+      this.parentElement = { style: practice
+        ? { position: "absolute", inlineSize: "0px", blockSize: "0px" }
+        : {} };
+    }
+    getAttribute(name) {
+      return { autocapitalize: "off", autocorrect: "off", spellcheck: "false" }[name];
+    }
+  }
+  const context = {
+    Sequencer: { createTracker }, HTMLTextAreaElement: TextArea,
+    document: { addEventListener: (name, handler) => { handlers[name] = handler; } },
+    chrome: { runtime: { sendMessage: (message) => { messages.push(message); return Promise.resolve(); } } }
+  };
+  vm.runInNewContext(readFileSync(join(__dirname, "tracker.js"), "utf8"), context);
+  const practice = new TextArea(true);
+  const ordinary = new TextArea(false);
+  const key = (target, value, timeStamp) => handlers.keydown({ target, key: value, timeStamp });
+  key(practice, "i", 100);
+  key(practice, "o", 200);
+  key(practice, "n", 300);
+  handlers.focusout({ target: practice });
+  key(practice, "a", 400);
+  key(ordinary, "s", 500);
+  assert.deepEqual(messages.flatMap((message) => message.samples.map((sample) => sample.sequence)), ["io", "on", "ion"]);
 });
