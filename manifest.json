@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Keybr Sequence Trainer",
+  "version": "1.0.0",
+  "description": "Track letter sequences during Keybr practice and prepare targeted lessons.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.keybr.com/*", "https://keybr.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Sequence trainer" },
+  "content_scripts": [{
+    "matches": ["https://www.keybr.com/*", "https://keybr.com/*"],
+    "js": ["sequences.js", "tracker.js"]
+  }]
+}
