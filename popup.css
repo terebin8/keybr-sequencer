@@ -1,0 +1,17 @@
+body { margin: 0; width: 390px; color: #202b38; font: 14px/1.4 system-ui, sans-serif; }
+main { padding: 16px; }
+h1 { margin: 0 0 4px; font-size: 20px; }
+p { margin: 6px 0 12px; }
+label { display: block; font-weight: 600; }
+input, textarea, button { box-sizing: border-box; font: inherit; }
+input, textarea { border: 1px solid #aeb8c3; border-radius: 4px; padding: 5px; }
+textarea { display: block; width: 100%; margin: 5px 0 8px; resize: vertical; }
+button { padding: 5px 8px; border: 1px solid #8e9eaf; border-radius: 4px; background: #f3f6f9; cursor: pointer; }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.controls input { width: 65px; }
+.hint { color: #536273; font-size: 12px; font-weight: normal; }
+.sequences { max-height: 180px; overflow-y: auto; margin: 8px 0; border: 1px solid #d5dce3; border-radius: 4px; }
+.sequence { display: flex; align-items: center; gap: 7px; padding: 3px 7px; font-weight: normal; }
+.sequence:nth-child(even) { background: #f3f6f9; }
+.sequence span:last-child { margin-left: auto; color: #536273; }
+#status { min-height: 1.4em; }
